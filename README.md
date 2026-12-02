@@ -24,7 +24,7 @@ EVEE is also available as an MCP (Model Context Protocol) server, allowing Claud
 
 ```bash
 uv sync                    # install dependencies
-uv run evee-ms figures     # generate all main + supplementary figures
+uv run evee-ms figures     # generate selected main and supplementary figure panels
 ```
 
 Individual figures:
@@ -60,7 +60,7 @@ evee-manuscript/
 
 | Command | Description |
 |---------|-------------|
-| `uv run evee-ms figures` | Generate all figures from cached artifacts |
+| `uv run evee-ms figures` | Generate the listed figure panels from the released caches |
 | `uv run evee-ms prepare` | Run selected internal data-preparation scripts |
 
 ## Reproducing the analyses
@@ -75,7 +75,7 @@ Bulk embedding extraction and probe training used internal infrastructure. The o
 
 ## Figure 1 benchmark protocol
 
-1. **Inputs and preprocessing.** Use ClinVar release 2026-03-21 on GRCh38 and GENCODE v49. Exclude multiallelic, MNV and unannotated entries, and validate gene boundaries and reference alleles. The pathogenicity benchmarks use P/LP versus B/LB variants with at least one review star in genes no longer than 100 kb. The deconfounded subset reduces label imbalance within consequence types while accounting for their prevalence, with variants selected round-robin over genes; Methods ("Clinical variant datasets") and Supplementary Figure S5 describe the sampling and composition.
+1. **Inputs and preprocessing.** Use ClinVar release 2026-03-21 on GRCh38 and GENCODE v49. Exclude multiallelic, MNV and unannotated entries, and validate gene boundaries and reference alleles. The pathogenicity benchmarks use P/LP versus B/LB variants with at least one review star in genes no longer than 100 kb. The deconfounded subset reduces label imbalance within consequence types while accounting for their prevalence, with variants selected round-robin over genes; Methods ("Clinical variant datasets") and Supplementary Figure S8 describe the sampling and composition.
 2. **Representations.** Extract Evo 2-7B layer-27 embeddings in both sequence directions using the 65-kb context described in Methods. Retain the 256 positions per direction with greatest reference–alternate cosine divergence and form alternate-minus-reference features. For indels, align the sequences and discard unmatched positions before comparison.
 3. **Training and held-out predictions.** The covariance and mean-pooled probes used the same five gene partitions. Each fold trained on four partitions and predicted only the fifth, excluding the evaluated genes from that model's training. The 80/20 split describes each fold of this five-fold procedure. Covariance-probe hyperparameters were fixed without hyperparameter-based model selection. Mean-pooled features were standardized on the training fold, with logistic-regression regularization selected by inner five-fold cross-validation. Methods ("Covariance probe", Training) gives the training settings.
 4. **Evaluation and figures.** Held-out predictions were evaluated by variant consequence for the SNV and deconfounded benchmarks. Figure 1d evaluates zero-shot transfer of the SNV-trained covariance probe to indels. The figure scripts read the resulting benchmark summaries listed below; comparator scoring procedures are described in Methods ("Baseline methods").
