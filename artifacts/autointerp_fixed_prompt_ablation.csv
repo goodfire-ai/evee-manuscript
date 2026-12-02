@@ -1,0 +1,65 @@
+judge,axis,order,condition,label,n_variants,mean,ci_lo,ci_hi
+GPT-6 Astra,mechanism_score,0,arm_meta,Metadata,150,2.213333,2.071111,2.360000
+GPT-6 Astra,mechanism_score,1,arm_shuf_rand,+Random profile,150,2.146667,2.022222,2.280000
+GPT-6 Astra,mechanism_score,2,arm_shuf,+Matched profile,150,2.111111,1.968889,2.262222
+GPT-6 Astra,mechanism_score,3,arm_profile,+Profile,150,2.271111,2.137778,2.411167
+GPT-6 Astra,mechanism_score,4,arm_score,+Score,150,2.513333,2.377778,2.651111
+GPT-6 Astra,mechanism_score,5,arm_score_shuf_rand,+Score +Random profile,150,2.411111,2.286667,2.542222
+GPT-6 Astra,mechanism_score,6,arm_score_shuf,+Score +Matched profile,150,2.426667,2.300000,2.557778
+GPT-6 Astra,mechanism_score,7,arm_both,+Score +Profile,150,2.431111,2.302222,2.562222
+GPT-6 Astra,biological_accuracy,0,arm_meta,Metadata,150,3.077778,2.953333,3.200000
+GPT-6 Astra,biological_accuracy,1,arm_shuf_rand,+Random profile,150,2.882222,2.735556,3.026722
+GPT-6 Astra,biological_accuracy,2,arm_shuf,+Matched profile,150,2.826667,2.664389,2.984444
+GPT-6 Astra,biological_accuracy,3,arm_profile,+Profile,150,3.180000,3.046667,3.308889
+GPT-6 Astra,biological_accuracy,4,arm_score,+Score,150,3.526667,3.413333,3.631167
+GPT-6 Astra,biological_accuracy,5,arm_score_shuf_rand,+Score +Random profile,150,3.428889,3.313333,3.540000
+GPT-6 Astra,biological_accuracy,6,arm_score_shuf,+Score +Matched profile,150,3.428889,3.302222,3.544444
+GPT-6 Astra,biological_accuracy,7,arm_both,+Score +Profile,150,3.533333,3.411111,3.646667
+GPT-6 Astra,specificity,0,arm_meta,Metadata,150,3.242222,3.124444,3.360000
+GPT-6 Astra,specificity,1,arm_shuf_rand,+Random profile,150,4.273333,4.184444,4.355556
+GPT-6 Astra,specificity,2,arm_shuf,+Matched profile,150,4.293333,4.191111,4.393333
+GPT-6 Astra,specificity,3,arm_profile,+Profile,150,4.300000,4.197778,4.397778
+GPT-6 Astra,specificity,4,arm_score,+Score,150,3.711111,3.608889,3.817778
+GPT-6 Astra,specificity,5,arm_score_shuf_rand,+Score +Random profile,150,4.460000,4.382222,4.535556
+GPT-6 Astra,specificity,6,arm_score_shuf,+Score +Matched profile,150,4.495556,4.413333,4.577778
+GPT-6 Astra,specificity,7,arm_both,+Score +Profile,150,4.497778,4.417778,4.575556
+GPT-6 Astra,composite,0,arm_meta,Metadata,150,2.844444,2.756278,2.934815
+GPT-6 Astra,composite,1,arm_shuf_rand,+Random profile,150,3.100741,3.022222,3.180759
+GPT-6 Astra,composite,2,arm_shuf,+Matched profile,150,3.077037,2.988148,3.168148
+GPT-6 Astra,composite,3,arm_profile,+Profile,150,3.250370,3.174074,3.328889
+GPT-6 Astra,composite,4,arm_score,+Score,150,3.250370,3.173333,3.328907
+GPT-6 Astra,composite,5,arm_score_shuf_rand,+Score +Random profile,150,3.433333,3.362963,3.502222
+GPT-6 Astra,composite,6,arm_score_shuf,+Score +Matched profile,150,3.450370,3.375556,3.522241
+GPT-6 Astra,composite,7,arm_both,+Score +Profile,150,3.487407,3.415556,3.557778
+Claude Opus 4.6,mechanism_score,0,arm_meta,Metadata,150,2.448889,2.284444,2.617778
+Claude Opus 4.6,mechanism_score,1,arm_shuf_rand,+Random profile,150,2.407778,2.256667,2.560028
+Claude Opus 4.6,mechanism_score,2,arm_shuf,+Matched profile,150,2.388889,2.226667,2.556694
+Claude Opus 4.6,mechanism_score,3,arm_profile,+Profile,150,2.607778,2.460000,2.761111
+Claude Opus 4.6,mechanism_score,4,arm_score,+Score,150,2.906667,2.762222,3.051111
+Claude Opus 4.6,mechanism_score,5,arm_score_shuf_rand,+Score +Random profile,150,2.853333,2.712222,2.991111
+Claude Opus 4.6,mechanism_score,6,arm_score_shuf,+Score +Matched profile,150,2.840000,2.695556,2.984444
+Claude Opus 4.6,mechanism_score,7,arm_both,+Score +Profile,150,2.943333,2.800000,3.086667
+Claude Opus 4.6,biological_accuracy,0,arm_meta,Metadata,150,3.333333,3.184444,3.482222
+Claude Opus 4.6,biological_accuracy,1,arm_shuf_rand,+Random profile,150,3.224444,3.048889,3.404444
+Claude Opus 4.6,biological_accuracy,2,arm_shuf,+Matched profile,150,3.213333,3.015556,3.406667
+Claude Opus 4.6,biological_accuracy,3,arm_profile,+Profile,150,3.635556,3.462222,3.804444
+Claude Opus 4.6,biological_accuracy,4,arm_score,+Score,150,3.988889,3.857778,4.108889
+Claude Opus 4.6,biological_accuracy,5,arm_score_shuf_rand,+Score +Random profile,150,3.971111,3.828889,4.108889
+Claude Opus 4.6,biological_accuracy,6,arm_score_shuf,+Score +Matched profile,150,3.988889,3.837778,4.131111
+Claude Opus 4.6,biological_accuracy,7,arm_both,+Score +Profile,150,4.106667,3.962222,4.237778
+Claude Opus 4.6,specificity,0,arm_meta,Metadata,150,2.937778,2.828889,3.048889
+Claude Opus 4.6,specificity,1,arm_shuf_rand,+Random profile,150,3.477778,3.391111,3.560000
+Claude Opus 4.6,specificity,2,arm_shuf,+Matched profile,150,3.582222,3.491111,3.671111
+Claude Opus 4.6,specificity,3,arm_profile,+Profile,150,3.675556,3.591111,3.757778
+Claude Opus 4.6,specificity,4,arm_score,+Score,150,3.420000,3.322222,3.517778
+Claude Opus 4.6,specificity,5,arm_score_shuf_rand,+Score +Random profile,150,3.773333,3.697778,3.846667
+Claude Opus 4.6,specificity,6,arm_score_shuf,+Score +Matched profile,150,3.842222,3.760000,3.922278
+Claude Opus 4.6,specificity,7,arm_both,+Score +Profile,150,3.913333,3.840000,3.986667
+Claude Opus 4.6,composite,0,arm_meta,Metadata,150,2.908148,2.795185,3.022222
+Claude Opus 4.6,composite,1,arm_shuf_rand,+Random profile,150,3.037037,2.927778,3.143704
+Claude Opus 4.6,composite,2,arm_shuf,+Matched profile,150,3.060741,2.940000,3.180000
+Claude Opus 4.6,composite,3,arm_profile,+Profile,150,3.307037,3.204815,3.409639
+Claude Opus 4.6,composite,4,arm_score,+Score,150,3.439630,3.345926,3.530370
+Claude Opus 4.6,composite,5,arm_score_shuf_rand,+Score +Random profile,150,3.532593,3.440370,3.622593
+Claude Opus 4.6,composite,6,arm_score_shuf,+Score +Matched profile,150,3.559259,3.461481,3.651870
+Claude Opus 4.6,composite,7,arm_both,+Score +Profile,150,3.654815,3.567037,3.737407

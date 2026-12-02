@@ -22,11 +22,15 @@ DROP_METHODS = {"REVEL", "PolyPhen2", "NTv3 L2 dist", "NTv3 subref probe", "CADD
 
 # Method groups — each tuple is a visual category separated by whitespace
 METHOD_GROUPS = [
-    ("Evo2 Covariance", "Evo2 Mean", "Evo2 Loss"),   # Evo2 family
-    ("CADD v1.7",),                                    # CADD
-    ("AlphaMissense", "EVE"),                           # Protein-level methods
-    ("GPN-MSA", "NTv3", "AlphaGenome"),                # Other genomic LMs
+    ("Evo2 Covariance", "Evo2 Mean", "Evo2 Loss"),                  # Evo2 family
+    ("CADD v1.7",),                                                   # CADD
+    ("GPN-Star M447", "GPN-Star P243", "GPN-MSA", "NTv3"),           # Other genomic LMs
+    ("AlphaMissense", "Pangolin", "AlphaGenome"),                    # Task-specific predictors
 ]
+
+# Revision columns (GPN-Star, Pangolin): rows in artifacts/new_methods_benchmark.feather, keyed by set
+NEW_METHODS_ARTIFACT = "new_methods_benchmark.feather"
+NEW_METHODS = ("GPN-Star M447", "GPN-Star P243", "Pangolin")
 
 # Flat prefix for sorting within groups
 METHOD_PREFIX = ("Evo2 Covariance", "Evo2 Mean", "Evo2 Loss")
@@ -78,6 +82,19 @@ def _merge_categories(strat_df: pl.DataFrame) -> pl.DataFrame:
     return strat_df
 
 
+def add_new_methods(strat_df: pl.DataFrame, artifacts_dir, set_name: str) -> pl.DataFrame:
+    """Append the GPN-Star and Pangolin rows for one benchmark set (fig1b_snv or fig1c_deconf_test).
+
+    Row labels (n, %P) are read from the first row of each consequence, so the original
+    benchmark rows stay first. Pangolin gets an empty Overall row so prepare() can fill it.
+    """
+    new = pl.read_ipc(artifacts_dir / NEW_METHODS_ARTIFACT).filter(pl.col("set") == set_name).drop("set")
+    pang_ov = pl.DataFrame({"method": ["Pangolin"], "type": ["new"], "consequence": ["Overall"]})
+    new = pl.concat([new, pang_ov], how="diagonal_relaxed")
+    return pl.concat([strat_df, new.select([c for c in strat_df.columns if c in new.columns])],
+                     how="diagonal_relaxed")
+
+
 def prepare(strat_df: pl.DataFrame) -> pl.DataFrame:
     """Merge categories, filter, and rename methods."""
     strat_df = _merge_categories(strat_df)
@@ -103,11 +120,21 @@ def prepare(strat_df: pl.DataFrame) -> pl.DataFrame:
             [pl.when(am_ov_mask).then(pl.lit(am_miss[0, c])).otherwise(pl.col(c)).alias(c)
              for c in copy_cols if am_miss[0, c] is not None]
         )
+    # Pangolin scores splice variants only: blank other rows, set Overall = merged Splice
+    if "Pangolin" in df["method"].to_list():
+        metric_cols = [c for c in ("auroc", "auprc") if c in df.columns]
+        sp = df.filter((pl.col("method") == "Pangolin") & (pl.col("consequence") == "Splice"))
+        pg = pl.col("method") == "Pangolin"
+        df = df.with_columns(
+            [pl.when(pg & (pl.col("consequence") == "Overall")).then(pl.lit(sp[0, c] if len(sp) == 1 else None))
+             .when(pg & (pl.col("consequence") != "Splice")).then(None)
+             .otherwise(pl.col(c)).alias(c) for c in metric_cols]
+        )
     return df
 
 
 def plot_heatmap(ax, strat_df: pl.DataFrame, metric: str,
-                 font_size_tick=None, font_size_cell=None, aspect="equal"):
+                 font_size_tick=None, font_size_cell=None, aspect="equal", vmin=0.5):
     """Draw heatmap on given axes: consequences (y) x methods (x)."""
     from theme.theme import (
         HEATMAP_CMAP,
@@ -150,7 +177,7 @@ def plot_heatmap(ax, strat_df: pl.DataFrame, metric: str,
 
     # Build matrix via pivot
     matrix = np.full((len(conseqs), len(methods)), np.nan)
-    pivot = strat_df.pivot(on="method", index="consequence", values=metric)
+    pivot = strat_df.pivot(on="method", index="consequence", values=metric, aggregate_function="first")
     for i, c in enumerate(conseqs):
         row = pivot.filter(pl.col("consequence") == c)
         if len(row) == 1:
@@ -165,7 +192,7 @@ def plot_heatmap(ax, strat_df: pl.DataFrame, metric: str,
     matrix = matrix[:, valid]
     methods = [m for m, v in zip(methods, valid) if v]
 
-    im = ax.imshow(matrix, aspect=aspect, cmap=HEATMAP_CMAP, vmin=0.5, vmax=1.0)
+    im = ax.imshow(matrix, aspect=aspect, cmap=HEATMAP_CMAP, vmin=vmin, vmax=1.0)
 
     # Vertical separators between method groups
     for sep_x in group_sep_positions:
