@@ -189,8 +189,8 @@ Pre-computed data files in `artifacts/`, read via `polars.read_ipc()` (feather) 
 | `backbone_layer_selection.csv` | S10 (caption) | Layer and hyperparameter chosen per outer fold |
 | `autointerp_fixed_prompt_ablation.csv` | S14 | Per-condition mean scores with 95% bootstrap CIs, by judge and axis |
 | `autointerp_fixed_prompt_contrasts.csv` | S14 (text) | Paired per-variant condition differences with 95% bootstrap CIs, by judge and axis |
-| `rna_validation_pangolin.csv` | S17 | 108 pathogenic splice variants with EVEE and Pangolin scores, selection flags, VAF-corrected PSI and validation call |
-| `rna_validation_controls.csv` | S17 (text) | Carrier vs non-carrier validation rates (100 tissue-matched draws) and the median-over-carriers sensitivity |
+| `rna_validation_pangolin.csv` | S17 canonical overlap | EVEE and Pangolin scores and selection flags for 108 pathogenic splice variants, used to count the shared canonical variants. PSI and validation calls use the original junction assignments. |
+| `rna_validation_controls.csv` | S17 bars and text | Validated and tested variant counts by splice tier and zygosity (Set 1, `anchoring-fixed`), non-carrier rates from 100 tissue-matched draws, and median-over-carriers sensitivity |
 | `finngen_matched_qq_points.csv` | S19 | QQ points per matching scheme, EVEE group and arm (low-expected region thinned) |
 | `finngen_matched_lambda.csv` | S19, reviewer 2.6 | λ_GC, matched-control λ (median of 100 draws) and ratio with 1 Mb block-bootstrap 95% CIs; EVEE by matching scheme and EVEE vs CADD at equal top fractions |
 

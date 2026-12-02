@@ -3,7 +3,7 @@
 Build the artifacts for Supplementary Figure S17 (RNA-seq validation of pathogenic
 splice variants selected by EVEE or by Pangolin) and its control summaries.
 
-Inputs (internal, item 6 RNA-seq revision outputs, original tooling):
+Inputs (internal, item 6 RNA-seq revision outputs):
   /mnt/data/artifacts/ryo/evee_revision/item6_rnaseq/fixed_sets/set1_rows.parquet
       Set 1 carrier rows (ClinVar P and B, stars >= 1, CCLE carrier, no score preselection)
   /mnt/data/artifacts/ryo/evee_revision/item6_rnaseq/original_vs_pangolin/pangolin_pool_scores.parquet
@@ -11,11 +11,13 @@ Inputs (internal, item 6 RNA-seq revision outputs, original tooling):
   /mnt/data/artifacts/ryo/evee_revision/item6_rnaseq/original_vs_pangolin/arm_rows.parquet
       Published Fig 4c carrier rows (for the median-over-carriers sensitivity)
   /mnt/data/artifacts/ryo/evee_revision/item6_rnaseq/negatives/partA_rates.csv
-      Non-carrier negative control (negatives/53_analyze.py, 100 seeded draws)
+      Carrier and non-carrier rates with original and corrected junction assignments
+      (negatives/53_analyze.py, 100 seeded non-carrier draws)
 
 Outputs:
   artifacts/rna_validation_pangolin.csv   one row per Set 1 pathogenic splice variant passing the
-                                          Fig 4c rule (Hom/LOH or Het), with EVEE and Pangolin scores
+                                          Fig 4c rule using the original junction assignments, with
+                                          EVEE and Pangolin scores for the canonical overlap
   artifacts/rna_validation_controls.csv   carrier rates, non-carrier false rates and the
                                           median-over-carriers sensitivity
 
