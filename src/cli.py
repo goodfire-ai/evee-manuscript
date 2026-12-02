@@ -47,6 +47,15 @@ FIGURE_SCRIPTS = (
     "supplement/supfig_autointerp_ablation.py",
     "supplement/supfig_splice_vaf_validation.py",
     "supplement/supfig_ra_cohort.py",
+    # Revision supplements (Nature Communications)
+    "supplement/supfig_fig1b_auprc.py",
+    "supplement/supfig_fig1c_auprc.py",
+    "supplement/supfig_temporal_holdout.py",
+    "supplement/supfig_backbone_probes.py",
+    "supplement/supfig_backbone_layers.py",
+    "supplement/supfig_autointerp_fixed_prompt.py",
+    "supplement/supfig_rna_validation_pangolin.py",
+    "supplement/supfig_finngen_matched_qq.py",
 )
 
 # Prepare scripts (require goodfire-core, torch, raw data)
@@ -55,6 +64,13 @@ PREPARE_SCRIPTS = (
     "prepare/umap_combined.py",
     "prepare/prepare_finngen_r12_qq_pathogenicity.py",
     "prepare/finngen_acmg_artifact.py",
+    # Revision (read saved analysis outputs on the cluster; no model runs)
+    "prepare/new_methods_benchmark_artifact.py",
+    "prepare/temporal_holdout_artifact.py",
+    "prepare/backbone_probes_artifact.py",
+    "prepare/autointerp_fixed_prompt_artifact.py",
+    "prepare/rna_validation_pangolin_artifact.py",
+    "prepare/finngen_matched_qq_artifact.py",
 )
 
 

@@ -86,8 +86,8 @@ Bulk embedding extraction and probe training used internal infrastructure. The o
 
 | Panel | Script | Description |
 |-------|--------|-------------|
-| b | `figure1/fig1b_snv_heatmap.py` | ClinVar SNV AUROC heatmap by consequence type |
-| c | `figure1/fig1c_deconf_heatmap.py` | Deconfounded ClinVar benchmark AUROC heatmap |
+| b | `figure1/fig1b_snv_heatmap.py` | ClinVar SNV AUROC heatmap by consequence type, including GPN-Star M447/P243 and Pangolin |
+| c | `figure1/fig1c_deconf_heatmap.py` | Deconfounded ClinVar benchmark AUROC heatmap, including GPN-Star M447/P243 and Pangolin; merged Splice and UTR cells are sample-size-weighted averages of their sub-categories |
 | d | `figure1/fig1d_indel_heatmap.py` | Zero-shot indel AUROC by consequence/size/direction |
 
 ### Figure 2 — Representations & transfer
@@ -136,6 +136,23 @@ Bulk embedding extraction and probe training used internal infrastructure. The o
 | `supplement/supfig_ra_cohort.py` | Mayo RA cohort: gene-level pathogenicity score distribution by pathway |
 | (peraxis) | `figure3/fig3d_interp_quality.py` also writes `supfig_autointerp_peraxis_barchart` (per-axis breakdown) |
 
+### Revision supplementary figures
+
+Numbering follows the revised manuscript.
+
+| Figure | Script | Description |
+|--------|--------|-------------|
+| S5 | `supplement/supfig_fig1b_auprc.py` | AUPRC companion to Figure 1b (same methods and order) |
+| S6 | `supplement/supfig_fig1c_auprc.py` | AUPRC companion to Figure 1c (same methods and order) |
+| S7 | `supplement/supfig_temporal_holdout.py` | Frozen-probe temporal holdout on 44,193 ClinVar SNVs added after the training release: ROC, PR, AUROC/AUPRC by consequence with 95% bootstrap CIs |
+| S9 | `supplement/supfig_backbone_probes.py` | Native, mean-pooled and covariance probe AUROC by consequence for Evo 2, NTv3, AlphaGenome and GPN-Star (49,729 SNVs, 5-fold gene holdout) |
+| S10 | `supplement/supfig_backbone_layers.py` | Inner-CV layer selection for the cross-model probe comparison |
+| S14 | `supplement/supfig_autointerp_fixed_prompt.py` | Fixed-prompt ablation of interpretation context, GPT-6 Astra and Claude Opus 4.6 judges, 150 variants (Figure 3d keeps the original experiment) |
+| S17 | `supplement/supfig_rna_validation_pangolin.py` | RNA-seq validation rates for ClinVar pathogenic splice variants selected by EVEE ≥ 0.5 or Pangolin ≥ 0.5, by mechanism and zygosity |
+| S19 | `supplement/supfig_finngen_matched_qq.py` | FinnGen R12 QQ plots with controls matched on AF, AF × consequence, and AF × consequence × INFO |
+
+Each figure has a matching `prepare/*_artifact.py` script that builds its small table from saved revision outputs on the internal cluster. These scripts read existing run outputs only; they do not retrain or rescore.
+
 ## Artifacts
 
 Pre-computed data files in `artifacts/`, read via `polars.read_ipc()` (feather) or standard csv/json:
@@ -164,6 +181,18 @@ Pre-computed data files in `artifacts/`, read via `polars.read_ipc()` (feather) 
 | `topk_vs_window.feather` | supplement | Top-K vs contiguous window comparison |
 | `dataset_characterization.feather` | supplement | Variant counts and pathogenic rates |
 | `ra_cohort.feather` | supplement (RA cohort) | De-identified Mayo RA cohort: 299 rare variants (gene, EVEE pathogenicity, ClinVar candidate bin) |
+| `new_methods_benchmark.feather` | Fig 1b, 1c, S5, S6 | GPN-Star M447/P243 (negated calibrated LLR) and Pangolin (splice only) AUROC/AUPRC by consequence; Fig 1b rows on the rebuilt SNV set (839,307), Fig 1c rows on the held-out split (32,437) |
+| `temporal_holdout_curves.csv` | S7 | ROC and downsampled PR curve points for the temporal holdout |
+| `temporal_holdout_by_consequence.csv` | S7 | n, pathogenic count, AUROC/AUPRC with 1,000-resample bootstrap CIs, overall and by consequence |
+| `backbone_probe_metrics.csv` | S9 | AUROC/AUPRC with bootstrap 95% CIs per model, readout and consequence group |
+| `backbone_layer_curves.csv` | S10 | Inner-CV AUROC per model, readout, layer and outer fold |
+| `backbone_layer_selection.csv` | S10 (caption) | Layer and hyperparameter chosen per outer fold |
+| `autointerp_fixed_prompt_ablation.csv` | S14 | Per-condition mean scores with 95% bootstrap CIs, by judge and axis |
+| `autointerp_fixed_prompt_contrasts.csv` | S14 (text) | Paired per-variant condition differences with 95% bootstrap CIs, by judge and axis |
+| `rna_validation_pangolin.csv` | S17 | 108 pathogenic splice variants with EVEE and Pangolin scores, selection flags, VAF-corrected PSI and validation call |
+| `rna_validation_controls.csv` | S17 (text) | Carrier vs non-carrier validation rates (100 tissue-matched draws) and the median-over-carriers sensitivity |
+| `finngen_matched_qq_points.csv` | S19 | QQ points per matching scheme, EVEE group and arm (low-expected region thinned) |
+| `finngen_matched_lambda.csv` | S19, reviewer 2.6 | λ_GC, matched-control λ (median of 100 draws) and ratio with 1 Mb block-bootstrap 95% CIs; EVEE by matching scheme and EVEE vs CADD at equal top fractions |
 
 ## Theme
 

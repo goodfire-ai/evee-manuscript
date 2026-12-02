@@ -3,10 +3,12 @@
 SNV heatmap — ClinVar pathogenicity prediction across SNV consequence types.
 
 AUROC heatmap for Evo2 covariance probe, Evo2 mean probe, Evo2 loss,
-CADD v1.7, AlphaMissense, GPN-MSA, NTv3, and AlphaGenome
+CADD v1.7, GPN-Star M447/P243, GPN-MSA, NTv3, AlphaMissense, Pangolin and AlphaGenome
 on 833,970 variants from genes <= 100 kb with >= 1 star review status.
+GPN-Star and Pangolin were scored on a rebuilt version of this set (839,307 variants);
+Pangolin covers splice variants only, so its Overall cell repeats its Splice value.
 
-Input:  artifacts/snv_benchmark.feather
+Input:  artifacts/snv_benchmark.feather, artifacts/new_methods_benchmark.feather
 Output: figures/figure1/fig1b_snv_heatmap.{png,pdf}
 """
 import sys
@@ -22,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 from theme.theme import apply_theme, save_figure
 
 sys.path.insert(0, str(ROOT / "scripts" / "figure1"))
-from _heatmap_common import prepare, plot_heatmap
+from _heatmap_common import add_new_methods, prepare, plot_heatmap
 
 ARTIFACTS = ROOT / "artifacts"
 OUT_STEM = ROOT / "figures" / "figure1" / "fig1b_snv_heatmap"
@@ -33,7 +35,7 @@ apply_theme()
 def plot(ax, aspect="equal"):
     """Plot Figure 1B onto given axes."""
     strat_df = pl.read_ipc(ARTIFACTS / "snv_benchmark.feather")
-    df = prepare(strat_df)
+    df = prepare(add_new_methods(strat_df, ARTIFACTS, "fig1b_snv"))
     plot_heatmap(ax, df, "auroc", aspect=aspect)
 
 
@@ -42,7 +44,7 @@ CELL_SIZE = 0.55          # inches per cell edge
 H_PAD     = 2.0           # extra height for x-tick labels + margins
 W_PAD     = 2.5           # extra width  for y-tick labels + margins
 N_ROWS    = 8             # consequence types
-N_COLS    = 8             # methods (may shrink if some missing)
+N_COLS    = 11            # methods (may shrink if some missing)
 
 
 def main():
