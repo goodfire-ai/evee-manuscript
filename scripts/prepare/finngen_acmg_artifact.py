@@ -37,7 +37,14 @@ DISPLAY_LABELS = {
     "chr11:46726097:G:T":     "F2\nchr11:46726097",
     "chr8:54621480:T:G":      "RP1\np.Leu172Arg",
     "chr19:50276162:G:A":     "MYH14\np.Glu1214Lys",
-    "chr2:178527204:A:T":     "TTN\np.Val35195Glu",
+    "chr2:178527204:A:T":     "TTN\np.Val35928Glu",
+}
+
+# Transcript annotations for the corresponding ClinVar accessions in the worksheet.
+CLINVAR_HGVS = {
+    "chr4:87845065:GGAAA:G": "NM_020203.6:c.209_212del p.Lys70IlefsTer26",
+    "chr19:50276162:G:A": "NM_001145809.2:c.3640G>A p.Glu1214Lys",
+    "chr2:178527204:A:T": "NM_001267550.2:c.107783T>A p.Val35928Glu",
 }
 
 BATCH = {
@@ -82,6 +89,7 @@ def parse_pts(val, col: str) -> float:
 def main():
     df = pd.read_csv(SRC, sep="\t")
     df = df[df["variant_id"].isin(CANDIDATE_IDS)].copy()
+    df["HGVS"] = df["variant_id"].map(CLINVAR_HGVS).fillna(df["HGVS"])
 
     for col in ["ACMG_PVS1", "ACMG_PS4", "ACMG_PP3", "ACMG_PM2"]:
         df[f"{col}_pts"] = df[col].apply(lambda x: parse_pts(x, col))
