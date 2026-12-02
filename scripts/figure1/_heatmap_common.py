@@ -85,8 +85,7 @@ def _merge_categories(strat_df: pl.DataFrame) -> pl.DataFrame:
 def add_new_methods(strat_df: pl.DataFrame, artifacts_dir, set_name: str) -> pl.DataFrame:
     """Append the GPN-Star and Pangolin rows for one benchmark set (fig1b_snv or fig1c_deconf_test).
 
-    Row labels (n, %P) are read from the first row of each consequence, so the original
-    benchmark rows stay first. Pangolin gets an empty Overall row so prepare() can fill it.
+    Pangolin gets an empty Overall row so prepare() can fill it.
     """
     new = pl.read_ipc(artifacts_dir / NEW_METHODS_ARTIFACT).filter(pl.col("set") == set_name).drop("set")
     pang_ov = pl.DataFrame({"method": ["Pangolin"], "type": ["new"], "consequence": ["Overall"]})
@@ -165,15 +164,15 @@ def plot_heatmap(ax, strat_df: pl.DataFrame, metric: str,
         ug_sorted = overall.filter(pl.col("method").is_in(ungrouped)).sort(metric, descending=True)["method"].to_list()
         methods.extend(ug_sorted)
 
-    # Consequence labels: bold name, regular stats
-    conseq_names = []
-    conseq_stats = []
-    for c in conseqs:
-        sub = strat_df.filter(pl.col("consequence") == c).row(0, named=True)
-        n = int(sub.get("n_total", 0))
-        p = int(sub.get("n_pathogenic", 0))
-        conseq_names.append(c)
-        conseq_stats.append(f"(n={n:,}, {100*p/n:.1f}%P)" if n else "")
+    # The mean-pooled probe covers the full cohort used for row labels.
+    full_cohort = strat_df.filter(pl.col("method") == "Evo2 Mean").select(
+        "consequence", "n_total", "n_pathogenic"
+    )
+    row_stats = {
+        consequence: f"(n={n:,}, {100 * pathogenic / n:.1f}%P)"
+        for consequence, n, pathogenic in full_cohort.iter_rows()
+        if n and pathogenic is not None
+    }
 
     # Build matrix via pivot
     matrix = np.full((len(conseqs), len(methods)), np.nan)
@@ -209,12 +208,12 @@ def plot_heatmap(ax, strat_df: pl.DataFrame, metric: str,
     ax.set_yticks(range(len(conseqs)))
     ax.set_yticklabels([])  # Clear default labels
     # Manual two-part labels: bold name, regular stats
-    for i, (name, stat) in enumerate(zip(conseq_names, conseq_stats)):
+    for i, name in enumerate(conseqs):
         ax.text(-0.02, i - 0.01, name, transform=ax.get_yaxis_transform(),
                 ha="right", va="center",
                 fontsize=fstk, fontweight="semibold")
-        if stat:
-            ax.text(-0.02, i + 0.21, stat, transform=ax.get_yaxis_transform(),
+        if name in row_stats:
+            ax.text(-0.02, i + 0.21, row_stats[name], transform=ax.get_yaxis_transform(),
                     ha="right", va="center",
                     fontsize=fstk - 1, fontweight="normal", color="#444444")
 
