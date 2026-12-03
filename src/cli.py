@@ -71,6 +71,7 @@ PREPARE_SCRIPTS = (
     "prepare/autointerp_fixed_prompt_artifact.py",
     "prepare/rna_validation_pangolin_artifact.py",
     "prepare/finngen_matched_qq_artifact.py",
+    "prepare/clinvar_benchmark_splits_artifact.py",
 )
 
 

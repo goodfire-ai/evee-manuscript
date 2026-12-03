@@ -1,0 +1,9 @@
+figure,partition,test_variants,test_pathogenic,test_genes,train_variants,train_genes,gene_overlap
+"Fig 1b / S5 (both probes, 833,970)",fold=0,166794,19014,2618,667176,10478,0
+"Fig 1b / S5 (both probes, 833,970)",fold=1,166794,20107,2619,667176,10477,0
+"Fig 1b / S5 (both probes, 833,970)",fold=2,166794,20697,2619,667176,10477,0
+"Fig 1b / S5 (both probes, 833,970)",fold=3,166794,19349,2620,667176,10476,0
+"Fig 1b / S5 (both probes, 833,970)",fold=4,166794,17626,2620,667176,10476,0
+"Fig 1c / S6 covariance probe (171,550)",cov_test=1,32437,8630,2606,139113,10426,0
+"Fig 1c / S6 mean probe and baselines (158,616)",5-fold gene CV (fold index not saved),158616,44057,12912,,,
+Fig 1c overlap,covariance test SNVs in mean-probe set,29926,,2606,,,
