@@ -1,0 +1,119 @@
+analysis,consequence,fold,n,n_pathogenic,metric,value,published
+reproduce Fig 1b,Overall,all,833970,96793,auroc,0.9903875155483819,0.990387515548382
+reproduce Fig 1b,Overall,all,833970,96793,auprc,0.9606711004570024,0.9606711004570024
+sensitivity at fixed specificity,Overall,all,833970,96793,sensitivity_at_spec_0.90,0.9877677104749311,
+sensitivity at fixed specificity,Overall,all,833970,96793,sensitivity_at_spec_0.95,0.9792340355190975,
+sensitivity at fixed specificity,Overall,all,833970,96793,sensitivity_at_spec_0.99,0.8920996353042059,
+calibration,Overall,all,833970,96793,mean_predicted,0.16412911003255473,
+calibration,Overall,all,833970,96793,observed_rate,0.11606292792306677,
+calibration,Overall,all,833970,96793,brier,0.020403658191810715,
+calibration,Overall,all,833970,96793,ece_10bin,0.04806618210948796,
+reproduce Fig 1b,3' UTR,all,16679,27,auroc,0.8202529336927608,0.8202529336927608
+reproduce Fig 1b,3' UTR,all,16679,27,auprc,0.035459974806693176,0.0354599748066931
+sensitivity at fixed specificity,3' UTR,all,16679,27,sensitivity_at_spec_0.90,0.6666666666666666,
+sensitivity at fixed specificity,3' UTR,all,16679,27,sensitivity_at_spec_0.95,0.5555555555555556,
+sensitivity at fixed specificity,3' UTR,all,16679,27,sensitivity_at_spec_0.99,0.25925925925925924,
+calibration,3' UTR,all,16679,27,mean_predicted,0.047705005433911304,
+calibration,3' UTR,all,16679,27,observed_rate,0.0016188020864560226,
+calibration,3' UTR,all,16679,27,brier,0.006255715995587921,
+calibration,3' UTR,all,16679,27,ece_10bin,0.04608620334745528,
+reproduce Fig 1b,5' UTR,all,15232,82,auroc,0.755726475086533,0.755726475086533
+reproduce Fig 1b,5' UTR,all,15232,82,auprc,0.22530869720965965,0.2253086972096596
+sensitivity at fixed specificity,5' UTR,all,15232,82,sensitivity_at_spec_0.90,0.5609756097560976,
+sensitivity at fixed specificity,5' UTR,all,15232,82,sensitivity_at_spec_0.95,0.4634146341463415,
+sensitivity at fixed specificity,5' UTR,all,15232,82,sensitivity_at_spec_0.99,0.3902439024390244,
+calibration,5' UTR,all,15232,82,mean_predicted,0.053869211116472665,
+calibration,5' UTR,all,15232,82,observed_rate,0.005383403361344538,
+calibration,5' UTR,all,15232,82,brier,0.010470845331436237,
+calibration,5' UTR,all,15232,82,ece_10bin,0.048485807755128126,
+reproduce Fig 1b,Initiator Codon,all,1363,1191,auroc,0.8720637338175854,0.8720637338175854
+reproduce Fig 1b,Initiator Codon,all,1363,1191,auprc,0.970499255682102,0.970499255682102
+sensitivity at fixed specificity,Initiator Codon,all,1363,1191,sensitivity_at_spec_0.90,0.6431570109151973,
+sensitivity at fixed specificity,Initiator Codon,all,1363,1191,sensitivity_at_spec_0.95,0.3610411418975651,
+sensitivity at fixed specificity,Initiator Codon,all,1363,1191,sensitivity_at_spec_0.99,0.017632241813602016,
+calibration,Initiator Codon,all,1363,1191,mean_predicted,0.7721677537789614,
+calibration,Initiator Codon,all,1363,1191,observed_rate,0.8738077769625825,
+calibration,Initiator Codon,all,1363,1191,brier,0.12256619271956837,
+calibration,Initiator Codon,all,1363,1191,ece_10bin,0.12616451922782768,
+reproduce Fig 1b,Intronic,all,254737,1723,auroc,0.9395999611619059,0.939599961161906
+reproduce Fig 1b,Intronic,all,254737,1723,auprc,0.6704780188308403,0.6704780188308403
+sensitivity at fixed specificity,Intronic,all,254737,1723,sensitivity_at_spec_0.90,0.8839233894370284,
+sensitivity at fixed specificity,Intronic,all,254737,1723,sensitivity_at_spec_0.95,0.8595473012188044,
+sensitivity at fixed specificity,Intronic,all,254737,1723,sensitivity_at_spec_0.99,0.783517121300058,
+calibration,Intronic,all,254737,1723,mean_predicted,0.05199371344803403,
+calibration,Intronic,all,254737,1723,observed_rate,0.006763838782744556,
+calibration,Intronic,all,254737,1723,brier,0.007114750972843611,
+calibration,Intronic,all,254737,1723,ece_10bin,0.04522987466528947,
+reproduce Fig 1b,Missense,all,125092,36301,auroc,0.9512518576049781,0.951251857604978
+reproduce Fig 1b,Missense,all,125092,36301,auprc,0.8860512676654929,0.8860512676654929
+sensitivity at fixed specificity,Missense,all,125092,36301,sensitivity_at_spec_0.90,0.8622902950331947,
+sensitivity at fixed specificity,Missense,all,125092,36301,sensitivity_at_spec_0.95,0.7303104597669485,
+sensitivity at fixed specificity,Missense,all,125092,36301,sensitivity_at_spec_0.99,0.39588441089777143,
+calibration,Missense,all,125092,36301,mean_predicted,0.38881451102033904,
+calibration,Missense,all,125092,36301,observed_rate,0.2901944169091549,
+calibration,Missense,all,125092,36301,brier,0.09531217531468329,
+calibration,Missense,all,125092,36301,ece_10bin,0.09862009411118418,
+reproduce Fig 1b,Non-coding Transcript,all,67267,108,auroc,0.8345111628402029,0.8345111628402029
+reproduce Fig 1b,Non-coding Transcript,all,67267,108,auprc,0.3080230189823959,0.3080230189823959
+sensitivity at fixed specificity,Non-coding Transcript,all,67267,108,sensitivity_at_spec_0.90,0.75,
+sensitivity at fixed specificity,Non-coding Transcript,all,67267,108,sensitivity_at_spec_0.95,0.7037037037037037,
+sensitivity at fixed specificity,Non-coding Transcript,all,67267,108,sensitivity_at_spec_0.99,0.5462962962962963,
+calibration,Non-coding Transcript,all,67267,108,mean_predicted,0.0469480489193315,
+calibration,Non-coding Transcript,all,67267,108,observed_rate,0.0016055420934484963,
+calibration,Non-coding Transcript,all,67267,108,brier,0.005697698983490873,
+calibration,Non-coding Transcript,all,67267,108,ece_10bin,0.045342506825883,
+reproduce Fig 1b,Nonsense,all,36050,35454,auroc,0.8065249403423966,0.8065249403423966
+reproduce Fig 1b,Nonsense,all,36050,35454,auprc,0.9943875368881485,0.9943875368881484
+sensitivity at fixed specificity,Nonsense,all,36050,35454,sensitivity_at_spec_0.90,0.38114176115529985,
+sensitivity at fixed specificity,Nonsense,all,36050,35454,sensitivity_at_spec_0.95,0.21298019969537993,
+sensitivity at fixed specificity,Nonsense,all,36050,35454,sensitivity_at_spec_0.99,0.0,
+calibration,Nonsense,all,36050,35454,mean_predicted,0.9734292363415662,
+calibration,Nonsense,all,36050,35454,observed_rate,0.9834674063800277,
+calibration,Nonsense,all,36050,35454,brier,0.01865775893842625,
+calibration,Nonsense,all,36050,35454,ece_10bin,0.01948919599930701,
+reproduce Fig 1b,Other,all,3498,260,auroc,0.8828633534470471,0.8828633534470471
+reproduce Fig 1b,Other,all,3498,260,auprc,0.6756696760553589,0.6756696760553589
+sensitivity at fixed specificity,Other,all,3498,260,sensitivity_at_spec_0.90,0.7961538461538461,
+sensitivity at fixed specificity,Other,all,3498,260,sensitivity_at_spec_0.95,0.7230769230769231,
+sensitivity at fixed specificity,Other,all,3498,260,sensitivity_at_spec_0.99,0.5423076923076923,
+calibration,Other,all,3498,260,mean_predicted,0.14259386567013987,
+calibration,Other,all,3498,260,observed_rate,0.07432818753573471,
+calibration,Other,all,3498,260,brier,0.05037642282696758,
+calibration,Other,all,3498,260,ece_10bin,0.06826567813440516,
+reproduce Fig 1b,Splice Acceptor,all,9828,9655,auroc,0.8762730383191194,0.8762730383191194
+reproduce Fig 1b,Splice Acceptor,all,9828,9655,auprc,0.9959374853769942,0.9959374853769942
+sensitivity at fixed specificity,Splice Acceptor,all,9828,9655,sensitivity_at_spec_0.90,0.42920766442257896,
+sensitivity at fixed specificity,Splice Acceptor,all,9828,9655,sensitivity_at_spec_0.95,0.17431382703262557,
+sensitivity at fixed specificity,Splice Acceptor,all,9828,9655,sensitivity_at_spec_0.99,0.0,
+calibration,Splice Acceptor,all,9828,9655,mean_predicted,0.9664041811374492,
+calibration,Splice Acceptor,all,9828,9655,observed_rate,0.9823972323972324,
+calibration,Splice Acceptor,all,9828,9655,brier,0.020235997886106315,
+calibration,Splice Acceptor,all,9828,9655,ece_10bin,0.022633400205613594,
+reproduce Fig 1b,Splice Donor,all,11855,11693,auroc,0.8279222664609933,0.8279222664609933
+reproduce Fig 1b,Splice Donor,all,11855,11693,auprc,0.9960526158653623,0.9960526158653624
+sensitivity at fixed specificity,Splice Donor,all,11855,11693,sensitivity_at_spec_0.90,0.365859916189173,
+sensitivity at fixed specificity,Splice Donor,all,11855,11693,sensitivity_at_spec_0.95,0.23022321046780125,
+sensitivity at fixed specificity,Splice Donor,all,11855,11693,sensitivity_at_spec_0.99,0.0,
+calibration,Splice Donor,all,11855,11693,mean_predicted,0.9665782865837167,
+calibration,Splice Donor,all,11855,11693,observed_rate,0.9863348797975537,
+calibration,Splice Donor,all,11855,11693,brier,0.022978453298115747,
+calibration,Splice Donor,all,11855,11693,ece_10bin,0.026715181838531474,
+reproduce Fig 1b,Synonymous,all,292369,299,auroc,0.9171242050028554,0.9171242050028554
+reproduce Fig 1b,Synonymous,all,292369,299,auprc,0.424045171747652,0.424045171747652
+sensitivity at fixed specificity,Synonymous,all,292369,299,sensitivity_at_spec_0.90,0.8294314381270903,
+sensitivity at fixed specificity,Synonymous,all,292369,299,sensitivity_at_spec_0.95,0.7993311036789298,
+sensitivity at fixed specificity,Synonymous,all,292369,299,sensitivity_at_spec_0.99,0.7290969899665551,
+calibration,Synonymous,all,292369,299,mean_predicted,0.04317214425048289,
+calibration,Synonymous,all,292369,299,observed_rate,0.0010226802431174305,
+calibration,Synonymous,all,292369,299,brier,0.003921702163908773,
+calibration,Synonymous,all,292369,299,ece_10bin,0.04214946400736547,
+by archived full-gene partition,Overall,0,166794,19014,auroc,0.9903617759381037,
+by archived full-gene partition,Overall,0,166794,19014,auprc,0.9600454454930649,
+by archived full-gene partition,Overall,1,166794,20107,auroc,0.9909801104588248,
+by archived full-gene partition,Overall,1,166794,20107,auprc,0.9637175912928381,
+by archived full-gene partition,Overall,2,166794,20697,auroc,0.9908172537625368,
+by archived full-gene partition,Overall,2,166794,20697,auprc,0.9618346185538763,
+by archived full-gene partition,Overall,3,166794,19349,auroc,0.9896657204940899,
+by archived full-gene partition,Overall,3,166794,19349,auprc,0.9604356614866808,
+by archived full-gene partition,Overall,4,166794,17626,auroc,0.99007540754909,
+by archived full-gene partition,Overall,4,166794,17626,auprc,0.9572268840776593,
