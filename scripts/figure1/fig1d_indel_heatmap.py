@@ -23,7 +23,7 @@ import polars as pl
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from theme.theme import (
-    apply_theme, save_figure, HEATMAP_CMAP,
+    apply_theme, save_figure, HEATMAP_CMAP, heatmap_label_color,
     FONT_SIZE_TICK, FONT_SIZE_CELL,
 )
 
@@ -82,7 +82,7 @@ def plot(ax, aspect="equal"):
                         fontsize=FONT_SIZE_CELL, color="#aaaaaa")
             else:
                 ax.text(j, i, f"{v:.3f}", ha="center", va="center",
-                        fontsize=FONT_SIZE_CELL, fontweight="semibold", color="#222222")
+                        fontsize=FONT_SIZE_CELL, fontweight="semibold", color=heatmap_label_color(im.to_rgba(v)))
 
     # Group separators (horizontal lines between strata groups)
     for sep in SEP_POSITIONS:

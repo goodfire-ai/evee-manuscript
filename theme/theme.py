@@ -13,7 +13,6 @@ Usage:
 from pathlib import Path
 
 import matplotlib as mpl
-import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 
 # ---------------------------------------------------------------------------
@@ -103,16 +102,21 @@ PALETTE = [
 ]
 
 # ---------------------------------------------------------------------------
-# Heatmap colormap — red → green (classic, no pastel hues)
+# Performance heatmaps — darker cells indicate higher scores
 # ---------------------------------------------------------------------------
-_HEATMAP_COLORS = [
-    "#D73027",  # Red (bad, ~0.5)
-    "#FDAE61",  # Orange
-    "#FFFFBF",  # Yellow (mid, ~0.75)
-    "#A6D96A",  # Light green
-    "#1A9850",  # Green (good, ~1.0)
-]
-HEATMAP_CMAP = mcolors.LinearSegmentedColormap.from_list("rdylgn", _HEATMAP_COLORS)
+HEATMAP_CMAP = mpl.colormaps["cividis_r"].with_extremes(bad="white")
+
+
+def heatmap_label_color(cell_rgba):
+    """Choose the higher-contrast label color for a cell using relative luminance."""
+    r, g, b = (
+        channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4
+        for channel in cell_rgba[:3]
+    )
+    luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    black_contrast = (luminance + 0.05) / 0.05
+    white_contrast = 1.05 / (luminance + 0.05)
+    return "black" if black_contrast >= white_contrast else "white"
 
 # ---------------------------------------------------------------------------
 # Typography & layout

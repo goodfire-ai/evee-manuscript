@@ -136,7 +136,7 @@ def plot_heatmap(ax, strat_df: pl.DataFrame, metric: str,
                  font_size_tick=None, font_size_cell=None, aspect="equal", vmin=0.5):
     """Draw heatmap on given axes: consequences (y) x methods (x)."""
     from theme.theme import (
-        HEATMAP_CMAP,
+        HEATMAP_CMAP, heatmap_label_color,
         FONT_SIZE_TICK as _FSTK, FONT_SIZE_CELL as _FSC,
     )
     fstk = font_size_tick or _FSTK
@@ -224,7 +224,7 @@ def plot_heatmap(ax, strat_df: pl.DataFrame, metric: str,
             if not np.isnan(v):
                 ax.text(j, i, f"{v:.3f}", ha="center", va="center",
                         fontsize=fsc, fontweight="semibold",
-                        color="#222222")
+                        color=heatmap_label_color(im.to_rgba(v)))
 
     # Black border around heatmap
     for spine in ax.spines.values():

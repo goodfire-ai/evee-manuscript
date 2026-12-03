@@ -21,7 +21,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from theme.theme import FONT_SIZE_CELL, FONT_SIZE_TICK, HEATMAP_CMAP, apply_theme, save_figure
+from theme.theme import FONT_SIZE_CELL, FONT_SIZE_TICK, HEATMAP_CMAP, apply_theme, heatmap_label_color, save_figure
 
 ARTIFACTS = ROOT / "artifacts"
 OUT_STEM = ROOT / "figures" / "supplement" / "supfig_backbone_probes"
@@ -52,7 +52,7 @@ def main():
     seps = [j - 0.5 for j in range(1, len(cols)) if cols[j][0] != cols[j - 1][0]]
 
     fig, ax = plt.subplots(figsize=(0.62 * len(cols) + 3.2, 0.55 * len(groups) + 2.2))
-    ax.imshow(M, aspect="equal", cmap=HEATMAP_CMAP, vmin=0.5, vmax=1.0)
+    im = ax.imshow(M, aspect="equal", cmap=HEATMAP_CMAP, vmin=0.5, vmax=1.0)
     for x in seps:
         ax.axvline(x, color="white", linewidth=2.5)
     ax.axhline(0.5, color="white", linewidth=2.5)
@@ -71,7 +71,7 @@ def main():
         for j in range(len(cols)):
             if not np.isnan(M[i, j]):
                 ax.text(j, i, f"{M[i, j]:.3f}", ha="center", va="center", fontsize=FONT_SIZE_CELL - 1,
-                        fontweight="semibold", color="#222222")
+                        fontweight="semibold", color=heatmap_label_color(im.to_rgba(M[i, j])))
     for s in ax.spines.values():
         s.set_visible(True)
         s.set_color("black")
