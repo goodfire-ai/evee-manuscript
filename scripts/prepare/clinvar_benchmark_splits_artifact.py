@@ -27,11 +27,11 @@ Inputs (/mnt/data/artifacts/ryo/evee_revision):
   fullgene_mean_deconfv3_predictions.npz}, fig1_exact/split_deconf/split_deconfounded.feather,
   item5_auprc/inputs/metadata_deconfounded.feather
 Outputs (artifacts/):
-  clinvar_fig1b_heldout.parquet              variant_id, gene_name, consequence, consequence_group, label, fold,
+  clinvar_fig1b_heldout.parquet              variant_id, gene_name, consequence, consequence_group, label, full_gene_mean_fold,
                                              evo2_mean_probe (held-out score)
   clinvar_fig1c_sets.parquet                 union of both Fig 1c sets: covariance split, mean-probe set membership
   clinvar_split_summary.csv                  gene and variant counts per fold or split, gene overlap
-  clinvar_fig1b_mean_probe_checks.csv        reproduction check, per-fold metrics, sensitivity at fixed
+  clinvar_fig1b_mean_probe_checks.csv        reproduction check, metrics grouped by the archived full-gene partitions, sensitivity at fixed
                                              specificity, calibration by consequence
 """
 from pathlib import Path
@@ -86,7 +86,7 @@ def main():
     b = b.drop('y_saved')
 
     b = b.with_columns(score=pl.Series(np.load(P13 / 'w64_probe_predictions.npy')))
-    b.select('variant_id', 'gene_name', 'consequence', 'consequence_group', 'label', 'fold',
+    b.select('variant_id', 'gene_name', 'consequence', 'consequence_group', 'label', pl.col('fold').alias('full_gene_mean_fold'),
              pl.col('score').alias('evo2_mean_probe')) \
      .write_parquet(ART / 'clinvar_fig1b_heldout.parquet', compression='zstd')
 
@@ -110,18 +110,17 @@ def main():
     c = c.with_columns(pl.col('in_mean_probe_set').fill_null(False)).select('variant_id', 'gene_name', 'consequence', 'label', 'covariance_split', 'in_mean_probe_set').sort('variant_id')
     c.write_parquet(ART / 'clinvar_fig1c_sets.parquet', compression='zstd')
 
-    rows = split_summary(b, 'Fig 1b / S5 (both probes, 833,970)', 'fold')
+    rows = split_summary(b, 'Fig 1b / S5 (full-gene mean-probe partitions, 833,970)', 'fold')
     rows += split_summary(c.filter(pl.col('covariance_split').is_not_null()).with_columns(
         (pl.col('covariance_split') == 'test').cast(pl.Int8).alias('cov_test')), 'Fig 1c / S6 covariance probe (171,550)', 'cov_test')[1:]
     m = c.filter('in_mean_probe_set')
     rows.append(dict(figure='Fig 1c / S6 mean probe and baselines (158,616)', partition='5-fold gene CV (fold index not saved)',
                      test_variants=m.height, test_pathogenic=int(m['label'].sum()), test_genes=m['gene_name'].n_unique(),
                      train_variants=None, train_genes=None, gene_overlap=None))
-    test = c.filter(pl.col('covariance_split') == 'test')
-    cov_test_genes = set(test['gene_name'])
+    overlap = c.filter((pl.col('covariance_split') == 'test') & pl.col('in_mean_probe_set'))
     rows.append(dict(figure='Fig 1c overlap', partition='covariance test SNVs in mean-probe set',
-                     test_variants=test.filter('in_mean_probe_set').height,
-                     test_pathogenic=None, test_genes=len(cov_test_genes), train_variants=None, train_genes=None,
+                     test_variants=overlap.height,
+                     test_pathogenic=None, test_genes=overlap['gene_name'].n_unique(), train_variants=None, train_genes=None,
                      gene_overlap=None))
     pl.DataFrame(rows).write_csv(ART / 'clinvar_split_summary.csv')
 
@@ -149,8 +148,8 @@ def main():
         x = b.filter(pl.col('fold') == k)
         y, s = x['label'].to_numpy(), x['score'].to_numpy()
         base = dict(consequence='Overall', fold=str(k), n=x.height, n_pathogenic=int(y.sum()), published=None)
-        out.append(base | dict(analysis='per fold', metric='auroc', value=roc_auc_score(y, s)))
-        out.append(base | dict(analysis='per fold', metric='auprc', value=average_precision_score(y, s)))
+        out.append(base | dict(analysis='by archived full-gene partition', metric='auroc', value=roc_auc_score(y, s)))
+        out.append(base | dict(analysis='by archived full-gene partition', metric='auprc', value=average_precision_score(y, s)))
     o = pl.DataFrame(out).select('analysis', 'consequence', 'fold', 'n', 'n_pathogenic', 'metric', 'value', 'published')
     o.write_csv(ART / 'clinvar_fig1b_mean_probe_checks.csv')
     rep = o.filter(pl.col('analysis') == 'reproduce Fig 1b')
