@@ -37,6 +37,12 @@ df = pl.scan_parquet("clean_shard_*.parquet")
 
 The [EVEE MCP server](https://github.com/goodfire-ai/evee-mcp) provides programmatic access to variant predictions, disruption profiles and interpretations.
 
+## Licensing
+
+- **Code.** The original EVEE code in [src/](src/), [scripts/](scripts/), [theme/](theme/) and the [inference notebook](notebooks/demo_probe_inference.ipynb) is available under the [MIT License](LICENSE), which permits commercial reuse.
+- **Trained weights.** The [EVEE pathogenicity probe weights](artifacts/samples/probe.safetensors) are available under [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt). For permission to use these weights commercially, [contact Nicholas Wang](mailto:nick.wang@goodfire.ai).
+- **Data.** The [Zenodo prediction dataset](https://zenodo.org/records/19701997) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other data, figures and third-party components are subject to their respective terms.
+
 ## Reproducing the analyses
 
 The figure scripts read the [bundled data tables](#artifacts) directly. Bulk embedding extraction and probe training used internal infrastructure. The optional `uv run evee-ms prepare` command runs [selected preparation scripts](scripts/prepare/) that require internal dependencies and source data.

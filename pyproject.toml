@@ -5,6 +5,8 @@ build-backend = "hatchling.build"
 [project]
 name = "evee-manuscript"
 version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "polars>=1.0",
