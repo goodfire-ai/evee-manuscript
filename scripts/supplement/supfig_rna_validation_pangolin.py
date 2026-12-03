@@ -79,8 +79,6 @@ def main():
     ax.legend(handles=[Patch(color=COLOR["EVEE"], label="EVEE ≥ 0.5"),
                        Patch(color=COLOR["Pangolin"], label="Pangolin ≥ 0.5")],
               fontsize=7, frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.86), ncol=1)
-    ax.set_title("RNA-seq validation of pathogenic splice variants selected by EVEE or Pangolin",
-                 fontsize=10, fontweight="bold")
     fig.tight_layout()
     save_figure(fig, OUT_STEM)
     print(f"Saved {OUT_STEM}.png/.pdf")

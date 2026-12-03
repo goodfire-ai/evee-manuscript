@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from theme.theme import (
     apply_theme, save_figure, COLORS,
-    FONT_SIZE_TITLE, FONT_SIZE_LABEL,
+    FONT_SIZE_LABEL,
 )
 
 ARTIFACTS = ROOT / "artifacts"
@@ -88,8 +88,6 @@ def main():
     ax.invert_yaxis()
     ax.grid(axis="x", alpha=0.15)
 
-    ax.set_title("Top-K divergent vs contiguous window",
-                 fontsize=FONT_SIZE_TITLE + 1, fontweight="semibold", pad=20)
     ax.legend(fontsize=7, frameon=False, loc="lower center",
               bbox_to_anchor=(0.5, 1.005), ncol=2)
 

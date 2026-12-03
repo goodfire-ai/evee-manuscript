@@ -67,7 +67,6 @@ def main():
 
     ax.set_xlabel("Evo2-7B Layer (block index)")
     ax.set_ylabel("AUROC")
-    ax.set_title("Evo 2-7B layer sweep", fontweight="semibold")
     ax.set_xticks(layers)
     ax.set_xlim(-0.8, max(layers) + 0.8)
     ax.set_ylim(0.74, 1.0)

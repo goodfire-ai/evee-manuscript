@@ -51,7 +51,6 @@ def main():
         ax.set_xlabel("Expected −log10 p")
         ax.legend(fontsize=7.5, loc="upper left", frameon=False)
     axes[0].set_ylabel("Observed −log10 p (min over 2,489 endpoints, Šidák)")
-    fig.suptitle("FinnGen R12, ClinVar-overlap SNVs (production EVEE): high-EVEE vs matched EVEE-low controls", fontsize=12)
     fig.tight_layout()
     OUT_STEM.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(f"{OUT_STEM}.png", dpi=200)

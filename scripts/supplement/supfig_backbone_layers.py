@@ -58,8 +58,6 @@ def main():
         ax.set_title(MODEL_LABEL[m])
         ax.set_ylabel("Inner-CV AUROC")
     axes[0][-1].legend(frameon=False, fontsize=7, loc="lower right")
-    fig.suptitle("Layer sweep: inner-CV AUROC (training genes only; line = mean over 5 outer folds, band = range)",
-                 fontsize=8)
     fig.tight_layout()
     OUT_STEM.parent.mkdir(parents=True, exist_ok=True)
     save_figure(fig, OUT_STEM)

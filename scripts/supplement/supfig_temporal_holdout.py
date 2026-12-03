@@ -60,8 +60,6 @@ def main():
     ax[2].set(ylim=(0, 1.2), ylabel="Score (95% bootstrap CI)", title="By consequence (pathogenic / n)")
     ax[2].legend(frameon=False, loc="upper center", ncol=2)
 
-    fig.suptitle("Temporal holdout: frozen EVEE probe on ClinVar SNVs first seen "
-                 "2026-03-21 to 2026-10-11 (no retraining)", fontsize=12)
     fig.tight_layout()
     OUT_STEM.parent.mkdir(parents=True, exist_ok=True)
     save_figure(fig, OUT_STEM)

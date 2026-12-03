@@ -48,7 +48,6 @@ def main():
         for i, g in enumerate(groups):
             if (m, r, g) in idx.index:
                 M[i, j] = idx.loc[(m, r, g), METRIC]
-    n_common = int(met["n_common"].iloc[0])
     ref = idx.loc[cols[0][0], cols[0][1]]
     seps = [j - 0.5 for j in range(1, len(cols)) if cols[j][0] != cols[j - 1][0]]
 
@@ -77,7 +76,6 @@ def main():
         s.set_visible(True)
         s.set_color("black")
         s.set_linewidth(0.8)
-    ax.set_title(f"bench50k SNVs, 5-fold gene holdout ({n_common:,} variants), {METRIC.upper()}", pad=8)
     fig.tight_layout()
     OUT_STEM.parent.mkdir(parents=True, exist_ok=True)
     save_figure(fig, OUT_STEM)
