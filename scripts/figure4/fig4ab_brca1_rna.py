@@ -4,7 +4,7 @@ Figure 4a,b — BRCA1 rs80358099 splice-acceptor prediction validated by RNA-seq
 
 Multi-track browser figure: EVEE per-position disruption tracks (top) + gene model
 (middle) + RNA-seq sashimi + synthetic coverage (bottom) for JHOS-4 (carrier,
-VAF ≈ 1.0) and two wild-type controls.
+VAF ≈ 1.0) and two controls that do not carry BRCA1 c.5278-1G>A.
 
 Input:  artifacts/brca1_disruption_profile.feather
         artifacts/brca1_e22_data.json
@@ -134,10 +134,10 @@ def main(out_stem=None, fig_width=14):
         {"label": "JHOS-4", "sub": "carrier (VAF≈1)", "color": "#a02c2c",
          "junctions": {"canonical_e21e22": 0, "cryptic_plus8": 25,
                        "full_skip": 24, "canonical_e22e23": 34}},
-        {"label": "JHOS-2", "sub": "sister WT",       "color": "#2966a3",
+        {"label": "JHOS-2", "sub": "non-carrier",     "color": "#2966a3",
          "junctions": {"canonical_e21e22": 185, "cryptic_plus8": 0,
                        "full_skip": 2, "canonical_e22e23": 190}},
-        {"label": "A2780",  "sub": "WT control",       "color": "#444444",
+        {"label": "A2780",  "sub": "non-carrier",      "color": "#444444",
          "junctions": {"canonical_e21e22": 248, "cryptic_plus8": 0,
                        "full_skip": 0, "canonical_e22e23": 294}},
     ]
