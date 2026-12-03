@@ -1,16 +1,11 @@
-"""CLI for generating manuscript figures.
-
-Two commands:
-    evee-ms figures  — generate all figures from cached artifacts
-    evee-ms prepare  — run data preparation (requires goodfire-core + GPU)
-"""
+"""Generate EVEE figure panels and prepare their input data."""
 import subprocess
 import sys
 from pathlib import Path
 
 import typer
 
-app = typer.Typer(help="Evee manuscript figure generation.")
+app = typer.Typer(help="Generate figure panels for the EVEE manuscript.")
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -47,7 +42,7 @@ FIGURE_SCRIPTS = (
     "supplement/supfig_autointerp_ablation.py",
     "supplement/supfig_splice_vaf_validation.py",
     "supplement/supfig_ra_cohort.py",
-    # Revision supplements (Nature Communications)
+    # Additional supplementary figures
     "supplement/supfig_fig1b_auprc.py",
     "supplement/supfig_fig1c_auprc.py",
     "supplement/supfig_temporal_holdout.py",
@@ -58,13 +53,13 @@ FIGURE_SCRIPTS = (
     "supplement/supfig_finngen_matched_qq.py",
 )
 
-# Prepare scripts (require goodfire-core, torch, raw data)
+# Preparation scripts use internal dependencies and source data.
 PREPARE_SCRIPTS = (
     "prepare/context_ablation_data.py",
     "prepare/umap_combined.py",
     "prepare/prepare_finngen_r12_qq_pathogenicity.py",
     "prepare/finngen_acmg_artifact.py",
-    # Revision (read saved analysis outputs on the cluster; no model runs)
+    # Export tables from saved analysis outputs.
     "prepare/new_methods_benchmark_artifact.py",
     "prepare/temporal_holdout_artifact.py",
     "prepare/backbone_probes_artifact.py",
@@ -97,10 +92,10 @@ def _run_script(script: Path) -> bool:
 
 @app.command()
 def figures():
-    """Generate all manuscript figures from cached artifacts."""
+    """Generate the listed manuscript figure panels from the bundled data."""
     typer.echo(f"Artifacts: {ARTIFACTS}")
     feathers = list(ARTIFACTS.glob("*.feather"))
-    typer.echo(f"Found {len(feathers)} artifact files\n")
+    typer.echo(f"Found {len(feathers)} Feather tables\n")
 
     succeeded, failed = 0, 0
     for script_rel in FIGURE_SCRIPTS:
@@ -118,7 +113,7 @@ def figures():
 
 @app.command()
 def prepare():
-    """Run data preparation scripts (requires goodfire-core + raw data)."""
+    """Prepare figure data from internal inputs and dependencies."""
     succeeded, failed = 0, 0
     for script_rel in PREPARE_SCRIPTS:
         script = SCRIPTS / script_rel
