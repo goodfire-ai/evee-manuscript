@@ -68,10 +68,25 @@ evee-manuscript/
 | Task | Public resources and scope |
 |------|----------------------------|
 | Reproduce figures | `uv run evee-ms figures` uses the supplied cached artifacts; no internal infrastructure is needed for this step. |
-| Run covariance-probe inference | [Inference notebook](notebooks/demo_probe_inference.ipynb), [probe weights](artifacts/samples/probe.safetensors), and [sample inputs](artifacts/samples/). The notebook includes the probe implementation and starts from pre-extracted Evo 2 activations for eight variants. Open it with `uv run jupyter lab notebooks/demo_probe_inference.ipynb`. |
+| Run covariance-probe inference | [Inference notebook](notebooks/demo_probe_inference.ipynb), [probe weights](artifacts/samples/probe.safetensors), and [sample inputs](artifacts/samples/). See the [demo instructions](#covariance-probe-demo). |
 | Prepare underlying data | `uv run evee-ms prepare` runs selected preparation scripts that require internal dependencies and source data; it is not a complete embedding-extraction or training pipeline. |
 
 Bulk embedding extraction and probe training used internal infrastructure. The original training orchestration is not included in this release. Figure 1 caches contain aggregate metrics for plotting. The protocol below describes how benchmark predictions were generated, separately from the commands that reproduce figures from those caches.
+
+### Covariance probe demo
+
+The notebook runs on CPU using pre-extracted Evo 2 activations for eight ClinVar variants. We tested it on Apple silicon with macOS 26.6.2, Python 3.12.8 and uv 0.13.12. The project requires Python 3.12 or later. The [lockfile](uv.lock) records the tested dependency versions.
+
+Run these commands from the repository root.
+
+```bash
+uv sync --locked
+uv run jupyter lab notebooks/demo_probe_inference.ipynb
+```
+
+Select **Run All Cells**. On the test machine, installing dependencies with an empty cache took 23 seconds and running the notebook took about 10 seconds. Section 4 reports a pathogenicity probability and predicted class for each example. The final cell prints `Accuracy: 8/8 (100%)` for these eight variants.
+
+For your own variants, prepare Evo 2 layer-27 activations as described in Methods, following the tensor layout in section 2 of the notebook. Pass the stacked tensors to `probe.predict` as in section 4.
 
 ## Figure 1 benchmark protocol
 
