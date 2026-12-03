@@ -4,7 +4,7 @@ Supplementary Figure: the same probes applied to other genomic foundation models
 
 Heatmap of out-of-fold AUROC by consequence type (rows) for native zero-shot score,
 mean-pooled probe and covariance probe (columns) of Evo 2 7B, NTv3 650M, AlphaGenome
-and GPN-Star M447, on 49,729 SNVs from the deconfounded benchmark, 5-fold gene holdout.
+and GPN-Star M447, on a separately rebalanced ClinVar benchmark of 49,729 SNVs with five-fold gene holdout.
 Port of evee-revision/item1_backbones/evaluate.py::heatmap.
 
 Input:  artifacts/backbone_probe_metrics.csv
