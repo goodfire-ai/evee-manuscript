@@ -34,7 +34,7 @@ All variants were trained on the deconfounded ClinVar benchmark and evaluated on
 | Representations | Evo 2-7B block 27 bidirectional diffs |
 | Dataset | Deconfounded ClinVar (171,550 variants, 13,032 genes) |
 | Test split | 80/20 gene holdout (32,437 variants, 2,606 held-out genes; seed 42) |
-| Training | 1 epoch, EMuon ($\text{lr} = 0.01$), batch size 256, cooldown 0.5, $d_{\text{hidden}} = 64$, $d_{\text{probe}} = 256$ |
+| Training | 1 epoch, Muon ($\text{lr} = 0.01$), batch size 256, cooldown 0.5, $d_{\text{hidden}} = 64$, $d_{\text{probe}} = 256$ |
 
 | Variant | Test AUROC | Design |
 | --- | --- | --- |
