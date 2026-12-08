@@ -23,6 +23,8 @@ uv run jupyter lab notebooks/demo_probe_inference.ipynb
 
 Section 4 reports a pathogenicity probability and predicted class for each example. The final cell prints `Accuracy: 8/8 (100%)` for these eight variants. For your own variants, prepare Evo 2 layer-27 activations as described in Methods, follow the tensor layout in section 2 of the notebook and pass the stacked tensors to `probe.predict` as in section 4.
 
+For the exact asymmetric cross-moment, the coupled Newton-Schulz transform, and pooling ablations, see [docs/probe_ablations.md](docs/probe_ablations.md).
+
 The project requires Python 3.12 or later. On an Apple silicon CPU running macOS 26.6.2 with Python 3.12.8 and uv 0.13.12, installing the [locked dependencies](uv.lock) with an empty cache took 23 seconds and running the notebook took about 10 seconds.
 
 ## Data availability
