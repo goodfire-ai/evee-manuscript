@@ -2,8 +2,8 @@
 """
 Figure 5a — LDLR severity ROC: EVEE vs AlphaMissense vs CADD.
 
-ROC for discriminating any-FH (clinical + suspected) from presymptomatic
-carriers in the LDLR clinical cohort. Positives = tier3 != presymptomatic_carrier.
+ROC for clinical or suspected familial hypercholesterolemia versus the
+presymptomatic category among LDLR missense variants with native AlphaMissense scores.
 Curves sorted by descending AUC; n+/n- annotated.
 
 Input:  artifacts/ldlr_severity_per_variant.csv
@@ -49,7 +49,9 @@ METHODS = [
 
 def load_data() -> pd.DataFrame:
     df = pd.read_csv(ARTIFACTS / "ldlr_severity_per_variant.csv")
-    df = df[df["tier3"].isin(TIER_ORDER)].copy()
+    eligible = df["is_missense"].eq(1) & df["tier3"].isin(TIER_ORDER)
+    score_columns = [column for column, _, _ in METHODS]
+    df = df.loc[eligible].dropna(subset=score_columns).copy()
     df["is_any_FH"] = (df["tier3"] != "presymptomatic_carrier").astype(int)
     return df
 

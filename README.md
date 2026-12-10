@@ -110,7 +110,7 @@ The [export script](scripts/prepare/clinvar_benchmark_splits_artifact.py) collec
 
 | Panel | Script | Description |
 |-------|--------|-------------|
-| a | [fig5a_ldlr_roc.py](scripts/figure5/fig5a_ldlr_roc.py) | ROC curves for variant-level LDLR clinical severity, comparing the clinical or suspected familial hypercholesterolemia categories with the presymptomatic category |
+| a | [fig5a_ldlr_roc.py](scripts/figure5/fig5a_ldlr_roc.py) | ROC curves comparing clinical or suspected familial hypercholesterolemia with the presymptomatic category for 123 LDLR missense variants with native AlphaMissense scores |
 | b | [fig5b_ldlr_violin.py](scripts/figure5/fig5b_ldlr_violin.py) | LDLR EVEE pathogenicity distribution by clinical tier |
 | c | [fig5c_finngen_qq.py](scripts/figure5/fig5c_finngen_qq.py) | FinnGen R12 QQ plots by EVEE score (≥0.95 and ≥0.80), with 5:1 allele-frequency-matched controls scoring <0.80 |
 | d | [fig5d_acmg_stacked.py](scripts/figure5/fig5d_acmg_stacked.py) | ACMG/AMP evidence points for 6 candidate FinnGen R12 ClinVar variants |
